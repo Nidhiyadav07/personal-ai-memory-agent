@@ -1,4 +1,4 @@
-from app.rag.embeddings import embeddings
+from app.rag.embeddings import get_embeddings
 from app.rag.vector_store import search_documents
 from app.llm import llm
 from app.memory.chat_memory import get_history, add_message
@@ -7,6 +7,7 @@ from app.memory.chat_memory import get_history, add_message
 def ask_question(question: str, session_id: str, user_id: str):
 
     # Only this user's PDF chunks
+    embeddings = get_embeddings()
     results = search_documents(question, embeddings, user_id, limit=3)
 
     context = "\n\n".join(

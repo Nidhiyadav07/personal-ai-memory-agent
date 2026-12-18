@@ -1,10 +1,17 @@
 from langchain_huggingface import HuggingFaceEmbeddings
 
+_embeddings = None
 
-embeddings = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
-)
+def get_embeddings():
+    global _embeddings
+
+    if _embeddings is None:
+        _embeddings = HuggingFaceEmbeddings(
+            model_name="sentence-transformers/all-MiniLM-L6-v2"
+        )
+
+    return _embeddings
 
 
 def create_embedding(text: str):
-    return embeddings.embed_query(text)
+    return get_embeddings().embed_query(text)

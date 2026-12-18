@@ -16,7 +16,7 @@ from app.memory.chat_memory import (
 app = FastAPI(title="Personal AI Memory Agent")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", "https://personal-ai-memory-agent.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

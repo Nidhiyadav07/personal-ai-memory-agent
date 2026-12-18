@@ -1,6 +1,12 @@
 # Personal AI Memory Agent
 
+
 A multi-user AI study assistant that uses **RAG and LLM reasoning** to help users learn from their own PDF study material.
+
+## Backend
+1. pip install -r requirements.txt
+2. uvicorn app.main:app --reload
+
 
 Users can upload PDFs, ask questions, and receive context-grounded explanations or code based on the concepts found in their documents.
 

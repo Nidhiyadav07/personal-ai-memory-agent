@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from app.auth.routes import get_current_user
 from app.rag.loader import load_pdf
 from app.rag.splitter import split_documents
-from app.rag.embeddings import embeddings
+from app.rag.embeddings import get_embeddings
 from app.rag.vector_store import create_collection, add_documents
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
@@ -37,7 +37,7 @@ async def upload_document(
 
     chunks = split_documents(documents)
     create_collection()
-    add_documents(chunks, embeddings, user_id, file.filename)
+    add_documents(chunks, get_embeddings(), user_id, file.filename)
 
     return {
         "message": "PDF uploaded successfully",
